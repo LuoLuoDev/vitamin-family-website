@@ -1,0 +1,398 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Neue', cursive, sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 第一屏：欢迎页面 */
+.welcome-screen {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #FFE066 0%, #FFB347 50%, #87CEEB 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-screen::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+.main-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3.5rem;
+    color: #FF6B35;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 0px #FFD700, 6px 6px 0px rgba(0,0,0,0.1);
+    animation: bounce 2s infinite;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    color: #2C3E50;
+    margin-bottom: 50px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+.vitamin-characters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.character {
+    text-align: center;
+    animation: float-character 3s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.character:hover {
+    transform: scale(1.1);
+}
+
+.character:nth-child(1) { animation-delay: 0s; }
+.character:nth-child(2) { animation-delay: 0.5s; }
+.character:nth-child(3) { animation-delay: 1s; }
+
+@keyframes float-character {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+.character .emoji {
+    font-size: 8rem;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+    transition: transform 0.3s;
+}
+
+.character:hover .emoji {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.character-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2C3E50;
+    margin-top: 15px;
+}
+
+.scroll-hint {
+    margin-top: 50px;
+    font-size: 1.2rem;
+    color: #2C3E50;
+    animation: pulse 2s infinite;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* 维生素屏幕通用样式 */
+.vitamin-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    position: relative;
+}
+
+.vitamin-c {
+    background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+}
+
+.vitamin-b {
+    background: linear-gradient(135deg, #87CEEB 0%, #5F9EA0 100%);
+}
+
+.vitamin-d {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.character-large {
+    text-align: center;
+    animation: float-character 3s ease-in-out infinite;
+}
+
+.character-c-large .emoji-large {
+    font-size: 12rem;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.3));
+    position: relative;
+}
+
+.character-b-large .emoji-large {
+    font-size: 12rem;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.3));
+    position: relative;
+    display: inline-block;
+}
+
+.character-d-large .emoji-large {
+    font-size: 12rem;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.3));
+    position: relative;
+}
+
+.emoji-large {
+    font-size: 12rem;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.3));
+}
+
+.character-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2C3E50;
+    margin-top: 20px;
+    text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+}
+
+.info-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.vitamin-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem;
+    color: #2C3E50;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.functions h3,
+.best-time h3 {
+    font-size: 1.5rem;
+    color: #2C3E50;
+    margin-bottom: 20px;
+    margin-top: 30px;
+}
+
+.function-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.4) 100%);
+    border-radius: 20px;
+    border-left: 5px solid;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.vitamin-c .function-item {
+    border-left-color: #FF6B35;
+}
+
+.vitamin-b .function-item {
+    border-left-color: #4A90E2;
+}
+
+.vitamin-d .function-item {
+    border-left-color: #FFD700;
+}
+
+.function-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.function-item .icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+.function-item strong {
+    display: block;
+    font-size: 1.3rem;
+    color: #2C3E50;
+    margin-bottom: 8px;
+}
+
+.function-item p {
+    color: #555;
+    font-size: 1.1rem;
+}
+
+.character-quote {
+    background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.6) 100%);
+    padding: 25px;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #2C3E50;
+    border: 3px dashed;
+    position: relative;
+}
+
+.vitamin-c .character-quote {
+    border-color: #FF6B35;
+}
+
+.vitamin-b .character-quote {
+    border-color: #4A90E2;
+}
+
+.vitamin-d .character-quote {
+    border-color: #FFD700;
+}
+
+.character-quote strong {
+    color: #FF6B35;
+    font-size: 1.3rem;
+}
+
+/* 页脚 */
+.footer {
+    background: linear-gradient(135deg, #FFE066 0%, #FFB347 50%, #87CEEB 100%);
+    padding: 60px 0;
+    text-align: center;
+}
+
+.footer .vitamin-characters {
+    margin-bottom: 30px;
+}
+
+.footer .character .emoji {
+    font-size: 5rem;
+    animation: wave 2s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-20deg); }
+    75% { transform: rotate(20deg); }
+}
+
+.footer-text {
+    font-size: 1.3rem;
+    color: #2C3E50;
+    font-weight: 700;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+}
+
+/* 响应式设计 */
+@media (max-width: 968px) {
+    .content-wrapper {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .character-large {
+        margin-bottom: 30px;
+    }
+    
+    .emoji-large {
+        font-size: 8rem;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.4rem;
+    }
+    
+    .vitamin-characters {
+        gap: 40px;
+    }
+    
+    .character .emoji {
+        font-size: 6rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .character .emoji {
+        font-size: 4rem;
+    }
+    
+    .emoji-large {
+        font-size: 6rem;
+    }
+    
+    .vitamin-title {
+        font-size: 2rem;
+    }
+    
+    .info-box {
+        padding: 25px;
+    }
+    
+    .function-item {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* 平滑滚动 */
+html {
+    scroll-behavior: smooth;
+}
+
